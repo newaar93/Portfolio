@@ -21,7 +21,7 @@ export default function Nav() {
             <li key={link.href} className="hidden sm:block">
               <a
                 href={link.href}
-                className="transition-colors hover:text-zinc-100"
+                className="relative py-1 font-semibold text-zinc-300 transition-colors hover:text-violet-400 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-violet-400 after:transition-all after:duration-300 hover:after:w-full"
               >
                 {link.label}
               </a>
