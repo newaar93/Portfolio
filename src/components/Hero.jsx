@@ -1,6 +1,39 @@
-import { profile } from '../data/content'
+import { useEffect, useState } from "react";
+import { profile } from "../data/content";
+
+const words = ["fast.", "accessible.", "responsive.", "user-friendly."];
 
 export default function Hero() {
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState(words[0]);
+  const [deleting, setDeleting] = useState(true);
+
+  useEffect(() => {
+    // no typing for people who turn off motion
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const word = words[index];
+    const finished = !deleting && text === word;
+    const delay = finished ? 1500 : deleting ? 50 : 90;
+
+    const id = setTimeout(() => {
+      if (finished) {
+        setDeleting(true);
+      } else if (deleting && text === "") {
+        setDeleting(false);
+        setIndex((index + 1) % words.length);
+      } else {
+        setText(word.slice(0, text.length + (deleting ? -1 : 1)));
+      }
+    }, delay);
+
+    return () => clearTimeout(id);
+  }, [text, deleting, index]);
+
+  const button =
+    "rounded-lg px-5 py-2.5 font-medium transition hover:-translate-y-0.5";
+  const outline = `${button} border border-zinc-700 text-zinc-200 hover:border-violet-400`;
+
   return (
     <section
       id="top"
@@ -15,11 +48,16 @@ export default function Hero() {
       </span>
 
       <h1 className="animate-fade-up delay-100 text-4xl font-bold tracking-tight sm:text-6xl">
-        Hi, I&apos;m {profile.name.split(' ')[0]}.
+        Hi, I&apos;m {profile.name.split(" ")[0]}.
         <span className="mt-2 block text-zinc-400">
-          I build{' '}
-          <span className="text-violet-400">fast, accessible</span> web apps
-          with React.
+          I build React web apps that are
+        </span>
+        <span className="sr-only">fast, accessible and responsive.</span>
+        <span aria-hidden className="block">
+          <span className="bg-gradient-to-r from-violet-400 to-fuchsia-300 bg-clip-text text-transparent">
+            {text || "\u00A0"}
+          </span>
+          <span className="animate-pulse text-violet-400">|</span>
         </span>
       </h1>
 
@@ -32,7 +70,7 @@ export default function Hero() {
       <div className="animate-fade-up delay-300 flex flex-wrap items-center gap-4">
         <a
           href="#projects"
-          className="rounded-lg bg-violet-500 px-5 py-2.5 font-medium text-zinc-950 transition hover:bg-violet-400"
+          className={`${button} bg-violet-500 text-zinc-950 hover:bg-violet-400`}
         >
           View my work
         </a>
@@ -40,7 +78,7 @@ export default function Hero() {
           href={profile.github}
           target="_blank"
           rel="noreferrer"
-          className="rounded-lg border border-zinc-700 px-5 py-2.5 font-medium text-zinc-200 transition hover:border-zinc-500"
+          className={outline}
         >
           GitHub
         </a>
@@ -48,11 +86,11 @@ export default function Hero() {
           href={profile.linkedin}
           target="_blank"
           rel="noreferrer"
-          className="rounded-lg border border-zinc-700 px-5 py-2.5 font-medium text-zinc-200 transition hover:border-zinc-500"
+          className={outline}
         >
           LinkedIn
         </a>
       </div>
     </section>
-  )
+  );
 }

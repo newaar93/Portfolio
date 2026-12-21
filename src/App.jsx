@@ -1,10 +1,11 @@
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-import About from './components/About'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import About from "./components/About";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import Services from "./components/Services";
 
 // The top-level component. It's just a layout made of
 // smaller components — each section is its own file.
@@ -19,6 +20,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Services />
         <Projects />
         <Skills />
         <About />
@@ -26,5 +28,5 @@ export default function App() {
       </main>
       <Footer />
     </>
-  )
+  );
 }
