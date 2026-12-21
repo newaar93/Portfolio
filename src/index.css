@@ -136,3 +136,18 @@ html.light header {
 html.light footer {
   border-top: 3px solid #8b5cf6;
 }
+html.light header,
+html.light footer {
+  --color-white: #ffffff;
+  --color-zinc-950: #0f0a2e;
+  --color-zinc-700: #575294;
+  --color-zinc-500: #b4b0d8;
+  --color-zinc-400: #d4d1f0;
+  --color-zinc-300: #e9e7fb; /* add this line */
+  --color-zinc-100: #ffffff;
+  --color-violet-300: #ddd6fe;
+  --color-violet-400: #c4b5fd;
+  --color-violet-500: #a78bfa;
+  background-color: #1e1b4b;
+  color: #ffffff;
+}
