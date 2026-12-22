@@ -1,4 +1,5 @@
 import { profile } from "../data/content";
+import BackToTop from "./BackToTop";
 
 export default function Footer() {
   return (
@@ -8,13 +9,8 @@ export default function Footer() {
           © {new Date().getFullYear()} {profile.name}
         </p>
         <p>Built with React & Tailwind CSS</p>
-        <a href="#top" className="group transition hover:text-violet-300">
-          Back to top{" "}
-          <span className="inline-block transition group-hover:-translate-y-1">
-            ↑
-          </span>
-        </a>
       </div>
+      <BackToTop />
     </footer>
   );
 }
