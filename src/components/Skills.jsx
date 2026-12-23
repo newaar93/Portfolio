@@ -1,53 +1,30 @@
 import { skillGroups } from "../data/content";
 
-// Tech name → logo, brand colour (for the hover glow) and link
+// Tech name → link. The icon is the favicon of that website.
+// Add `icon: "..."` to any entry to use a different image instead.
 const TOOLS = {
   "JavaScript (ES2023)": {
-    icon: "https://cdn.simpleicons.org/javascript/F7DF1E",
-    color: "#F7DF1E",
     url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    icon: "https://cdn.simpleicons.org/javascript/F7DF1E",
   },
   HTML: {
-    icon: "https://cdn.simpleicons.org/html5/E34F26",
-    color: "#E34F26",
     url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    icon: "https://cdn.simpleicons.org/html5/E34F26",
   },
   CSS: {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-    color: "#2965F1",
     url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
   },
-  React: {
-    icon: "https://cdn.simpleicons.org/react/61DAFB",
-    color: "#61DAFB",
-    url: "https://react.dev",
-  },
-  "Tailwind CSS": {
-    icon: "https://cdn.simpleicons.org/tailwindcss/06B6D4",
-    color: "#06B6D4",
-    url: "https://tailwindcss.com",
-  },
-  "Git & GitHub": {
-    icon: "https://cdn.simpleicons.org/git/F05032",
-    color: "#F05032",
-    url: "https://github.com",
-  },
-  Vite: {
-    icon: "https://cdn.simpleicons.org/vite/646CFF",
-    color: "#646CFF",
-    url: "https://vite.dev",
-  },
-  Vercel: {
-    icon: "https://cdn.simpleicons.org/vercel/FFFFFF",
-    color: "#A1A1AA",
-    url: "https://vercel.com",
-  },
-  "Chrome DevTools": {
-    icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
-    color: "#4285F4",
-    url: "https://developer.chrome.com/docs/devtools",
-  },
+  React: { url: "https://react.dev" },
+  "Tailwind CSS": { url: "https://tailwindcss.com" },
+  "Git & GitHub": { url: "https://github.com" },
+  Vite: { url: "https://vite.dev" },
+  Vercel: { url: "https://vercel.com" },
+  "Chrome DevTools": { url: "https://developer.chrome.com/docs/devtools" },
 };
+
+const faviconOf = (url) =>
+  `https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=64`;
 
 export default function Skills() {
   return (
@@ -74,7 +51,7 @@ export default function Skills() {
                 const chipStyle =
                   "flex items-center gap-2 rounded-full border border-transparent bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300";
 
-                // No link/icon known for this item: show a plain chip
+                // Unknown item: plain chip, nothing breaks
                 if (!tool) {
                   return (
                     <li key={item} className={chipStyle}>
@@ -84,23 +61,20 @@ export default function Skills() {
                 }
 
                 return (
-                  <li key={item}>
+                  // The li never moves, so the hover can't flicker
+                  <li key={item} className="group">
                     <a
                       href={tool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ "--c": tool.color }}
-                      className={`group ${chipStyle} cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:border-[color:var(--c)] hover:text-zinc-100 hover:shadow-[0_8px_20px_-6px_var(--c)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400`}
+                      className={`${chipStyle} cursor-pointer transition duration-200 group-hover:-translate-y-0.5 group-hover:border-violet-400 group-hover:bg-zinc-700 group-hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400`}
                     >
                       <img
-                        src={tool.icon}
+                        src={tool.icon || faviconOf(tool.url)}
                         alt=""
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-125"
+                        className="h-4 w-4 rounded-sm bg-white p-px"
                       />
                       {item}
-                      <span className="-ml-1 w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-0 group-hover:w-3 group-hover:opacity-100">
-                        ↗
-                      </span>
                     </a>
                   </li>
                 );

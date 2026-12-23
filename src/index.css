@@ -134,3 +134,20 @@ html.light header {
 html.light footer {
   border-top: 3px solid #8b5cf6;
 }
+/* ---------- Skill chips in light mode ---------- */
+html.light #skills li a {
+  background-color: #e4daff;
+  border-color: #9c83ee;
+  color: #2e1065;
+}
+
+html.light #skills li a:hover {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+html.light #skills li a:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 2px;
+}
