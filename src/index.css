@@ -135,13 +135,24 @@ html.light footer {
   border-top: 3px solid #8b5cf6;
 }
 /* ---------- Skill chips in light mode ---------- */
-html.light #skills li a {
-  background-color: #e4daff;
-  border-color: #9c83ee;
-  color: #2e1065;
+
+/* logos: white tile, never inverted or dark */
+html.light #skills li a img {
+  background-color: #ffffff;
+  filter: none;
+  box-shadow: 0 0 0 1px #d8ccf5;
 }
 
-html.light #skills li a:hover {
+/* chips: white, clear violet border, bold dark text */
+html.light #skills li a {
+  background-color: #ffffff;
+  border: 1.5px solid #8b5cf6;
+  color: #2e1065;
+  font-weight: 600;
+}
+
+/* hover: solid deep violet with white text */
+html.light #skills li:hover a {
   background-color: #6d28d9;
   border-color: #6d28d9;
   color: #ffffff;
