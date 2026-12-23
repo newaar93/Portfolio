@@ -151,14 +151,9 @@ html.light #skills li a {
   font-weight: 600;
 }
 
-/* hover: solid deep violet with white text */
+/* hover: soft violet with dark text */
 html.light #skills li:hover a {
-  background-color: #6d28d9;
-  border-color: #6d28d9;
-  color: #ffffff;
-}
-
-html.light #skills li a:focus-visible {
-  outline: 2px solid #6d28d9;
-  outline-offset: 2px;
+  background-color: #ddd0ff;
+  border-color: #7c3aed;
+  color: #2e1065;
 }
