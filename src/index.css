@@ -70,20 +70,20 @@ body {
   animation-delay: 300ms;
 }
 
-/* ---------- Light theme ---------- */
+/* ---------- Light theme: soft lavender, no pure white ---------- */
 html.light {
   color-scheme: light;
   --color-white: #2e1065;
-  --color-zinc-950: #f7f5ff;
-  --color-zinc-900: #ffffff;
-  --color-zinc-800: #e9e5f8;
-  --color-zinc-700: #cfc8ea;
+  --color-zinc-950: #e9e4fa; /* page background */
+  --color-zinc-900: #f5f2ff; /* cards */
+  --color-zinc-800: #d3c9f0; /* borders, chips */
+  --color-zinc-700: #b8abe3;
   --color-zinc-600: #6b6685;
-  --color-zinc-500: #6b6685;
+  --color-zinc-500: #625c82;
   --color-zinc-400: #4f4a68;
   --color-zinc-300: #3b3654;
   --color-zinc-200: #2a2542;
-  --color-zinc-100: #1c1633;
+  --color-zinc-100: #1c1633; /* main text */
   --color-violet-300: #6d28d9;
   --color-violet-400: #7c3aed;
   --color-violet-500: #7c3aed;
@@ -93,16 +93,17 @@ html.light {
 
 html.light,
 html.light body {
-  background-color: #f7f5ff;
+  background-color: #e9e4fa;
   color: #1c1633;
 }
 
-/* soft shadow so cards stand out from the background */
+/* cards: visible border and soft shadow so they stand out from the page */
 html.light article,
 html.light dl,
 html.light #skills .rounded-2xl,
 html.light #services .rounded-2xl {
-  box-shadow: 0 10px 30px rgb(76 29 149 / 0.08);
+  border-color: #c9bdec;
+  box-shadow: 0 8px 24px rgb(76 29 149 / 0.12);
 }
 
 html.light img[src*="vercel"] {
